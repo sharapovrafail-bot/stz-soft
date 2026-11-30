@@ -12,7 +12,7 @@ import (
 	"github.com/jchv/go-webview2"
 )
 
-const appVersion = "0.9.9"
+const appVersion = "0.9.10"
 
 func openWindow(url string) (ok bool) {
 	defer func() {
