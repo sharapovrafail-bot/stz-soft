@@ -166,7 +166,7 @@ jobs:
         run: |
           mkdir -p out
           mk() { D=$(mktemp -d); cp -R "$2" "$D/"; ln -s /Applications "$D/Applications"
-                 hdiutil create -volname "$1" -srcfolder "$D" -ov -format UDZO "out/$1-mac-${{ matrix.arch }}.dmg"; }
+                 for t in 1 2 3 4 5; do hdiutil create -volname "$1" -srcfolder "$D" -ov -format UDZO "out/$1-mac-${{ matrix.arch }}.dmg" && return 0; echo "hdiutil retry $t"; sleep 15; done; return 1; }
           mk "STZ-Raschet-zubev" "$STZ_APP"
           mk "Simulyator-UP-Fanuc" "$SIM_APP"
           mk "STZ-FANUC-LAN" "$LAN_APP"
